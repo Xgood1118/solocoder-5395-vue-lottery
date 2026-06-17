@@ -170,3 +170,30 @@ input, select, textarea {
   0% { background-position: -200% center; }
   100% { background-position: 200% center; }
 }
+
+@media (max-width: 900px) {
+  .btn-primary {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .btn-secondary {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .btn-danger {
+    padding: 6px 14px;
+    font-size: 13px;
+  }
+
+  .modal-content {
+    width: 95%;
+    padding: 20px 16px;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+}

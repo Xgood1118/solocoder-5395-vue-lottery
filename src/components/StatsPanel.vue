@@ -249,9 +249,21 @@ onMounted(() => {
   max-height: 300px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .charts-container {
     grid-template-columns: 1fr;
+  }
+
+  .stats-cards {
+    flex-direction: column;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-value {
+    font-size: 28px;
   }
 }
 </style>

@@ -1,8 +1,9 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
+import { safeParse } from '../utils/storage'
 
 export const useHistoryStore = defineStore('history', () => {
-  const records = ref(JSON.parse(localStorage.getItem('lottery_history') || '[]'))
+  const records = ref(safeParse('lottery_history', []))
 
   function saveToStorage() {
     localStorage.setItem('lottery_history', JSON.stringify(records.value))

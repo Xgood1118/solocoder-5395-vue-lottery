@@ -127,5 +127,17 @@ function handleReplay(record) {
   .history-layout {
     grid-template-columns: 1fr;
   }
+
+  .page-title {
+    font-size: 22px;
+  }
+
+  .replay-winner {
+    padding: 10px;
+  }
+
+  .winner-name {
+    font-size: 16px;
+  }
 }
 </style>

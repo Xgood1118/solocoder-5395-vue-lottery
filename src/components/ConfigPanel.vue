@@ -353,4 +353,46 @@ function runDemo() {
   color: #666;
   flex-shrink: 0;
 }
+
+@media (max-width: 900px) {
+  .config-panel {
+    padding: 16px;
+  }
+
+  .prize-item {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .prize-name-input {
+    flex: 1 1 100px;
+    min-width: 80px;
+  }
+
+  .prize-count-input {
+    width: 60px;
+  }
+
+  .prize-dept-input {
+    flex: 1 1 80px;
+    min-width: 60px;
+  }
+
+  .demo-row {
+    flex-wrap: wrap;
+  }
+
+  .demo-name {
+    width: auto;
+    flex: 0 0 auto;
+  }
+
+  .demo-bar-container {
+    min-width: 50px;
+  }
+
+  .demo-count {
+    width: auto;
+  }
+}
 </style>

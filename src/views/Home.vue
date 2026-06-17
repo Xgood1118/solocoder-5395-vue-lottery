@@ -647,5 +647,54 @@ onUnmounted(() => {
   .home-page {
     grid-template-columns: 1fr;
   }
+
+  .lottery-section {
+    padding: 16px;
+  }
+
+  .algorithm-banner {
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .start-btn {
+    font-size: 18px;
+    padding: 14px 40px;
+  }
+
+  .winner-item {
+    padding: 10px 16px;
+  }
+
+  .winner-name {
+    font-size: 18px;
+  }
+
+  .congrats-title {
+    font-size: 24px;
+  }
+
+  .prize-name {
+    font-size: 20px;
+  }
+
+  .prob-row {
+    flex-wrap: wrap;
+  }
+
+  .prob-name,
+  .prob-dept {
+    width: auto;
+    flex: 0 0 auto;
+  }
+
+  .prob-bar-container {
+    min-width: 60px;
+  }
+
+  .shortcuts-hint {
+    font-size: 11px;
+  }
 }
 </style>

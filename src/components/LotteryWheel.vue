@@ -227,4 +227,34 @@ onUnmounted(() => {
   0%, 100% { transform: scale(1.1); }
   50% { transform: scale(1.15); }
 }
+
+@media (max-width: 900px) {
+  .lottery-wheel {
+    max-width: 100%;
+  }
+
+  .wheel-container {
+    height: 300px;
+  }
+
+  .name-item {
+    height: 60px;
+  }
+
+  .name-text {
+    font-size: 22px;
+  }
+
+  .winner .name-text {
+    font-size: 26px;
+  }
+
+  .win-badge {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+    top: 8px;
+    right: 12px;
+  }
+}
 </style>

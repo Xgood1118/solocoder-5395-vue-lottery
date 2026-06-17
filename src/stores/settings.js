@@ -1,14 +1,17 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
+import { safeParse } from '../utils/storage'
+
+const defaultSettings = {
+  defaultWeight: 1,
+  animationDuration: 5,
+  showDepartment: true,
+  language: 'zh-CN',
+  fireworksEnabled: true
+}
 
 export const useSettingsStore = defineStore('settings', () => {
-  const settings = ref(JSON.parse(localStorage.getItem('lottery_settings') || JSON.stringify({
-    defaultWeight: 1,
-    animationDuration: 5,
-    showDepartment: true,
-    language: 'zh-CN',
-    fireworksEnabled: true
-  })))
+  const settings = ref(safeParse('lottery_settings', defaultSettings))
 
   function saveToStorage() {
     localStorage.setItem('lottery_settings', JSON.stringify(settings.value))

@@ -1,21 +1,24 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
+import { safeParse } from '../utils/storage'
+
+const defaultConfig = {
+  drawCount: 1,
+  allowRepeat: false,
+  removeWinners: true,
+  algorithm: 'roulette',
+  drawMode: 'all',
+  animationDuration: 5,
+  prizeTiers: [
+    { id: '1', name: '一等奖', count: 1, department: '' },
+    { id: '2', name: '二等奖', count: 3, department: '' },
+    { id: '3', name: '三等奖', count: 5, department: '' }
+  ],
+  currentPrizeId: '1'
+}
 
 export const useLotteryStore = defineStore('lottery', () => {
-  const config = ref(JSON.parse(localStorage.getItem('lottery_config') || JSON.stringify({
-    drawCount: 1,
-    allowRepeat: false,
-    removeWinners: true,
-    algorithm: 'roulette',
-    drawMode: 'all',
-    animationDuration: 5,
-    prizeTiers: [
-      { id: '1', name: '一等奖', count: 1, department: '' },
-      { id: '2', name: '二等奖', count: 3, department: '' },
-      { id: '3', name: '三等奖', count: 5, department: '' }
-    ],
-    currentPrizeId: '1'
-  })))
+  const config = ref(safeParse('lottery_config', defaultConfig))
 
   function saveConfig() {
     localStorage.setItem('lottery_config', JSON.stringify(config.value))
@@ -59,6 +62,11 @@ export const useLotteryStore = defineStore('lottery', () => {
     return config.value.prizeTiers.find(p => p.id === config.value.currentPrizeId) || null
   })
 
+  function safeWeight(w) {
+    const n = Number(w)
+    return Number.isFinite(n) && n > 0 ? n : 1
+  }
+
   function seededRandom(seed) {
     let s = seed
     return function() {
@@ -88,10 +96,10 @@ export const useLotteryStore = defineStore('lottery', () => {
           winnerIndex = Math.floor(random() * pool.length)
           break
         case 'weighted_linear':
-          const totalWeight = pool.reduce((sum, p) => sum + (p.weight || 1), 0)
+          const totalWeight = pool.reduce((sum, p) => sum + safeWeight(p.weight), 0)
           let rand = random() * totalWeight
           for (let j = 0; j < pool.length; j++) {
-            rand -= (pool[j].weight || 1)
+            rand -= safeWeight(pool[j].weight)
             if (rand <= 0) {
               winnerIndex = j
               break
@@ -99,8 +107,8 @@ export const useLotteryStore = defineStore('lottery', () => {
           }
           break
         case 'normalized':
-          const maxWeight = Math.max(...pool.map(p => p.weight || 1))
-          const normalizedWeights = pool.map(p => (p.weight || 1) / maxWeight)
+          const maxWeight = Math.max(...pool.map(p => safeWeight(p.weight)))
+          const normalizedWeights = pool.map(p => safeWeight(p.weight) / maxWeight)
           const totalNorm = normalizedWeights.reduce((a, b) => a + b, 0)
           let randNorm = random() * totalNorm
           for (let j = 0; j < normalizedWeights.length; j++) {
@@ -113,10 +121,10 @@ export const useLotteryStore = defineStore('lottery', () => {
           break
         case 'roulette':
         default:
-          const total = pool.reduce((sum, p) => sum + (p.weight || 1), 0)
+          const total = pool.reduce((sum, p) => sum + safeWeight(p.weight), 0)
           let r = random() * total
           for (let j = 0; j < pool.length; j++) {
-            r -= (pool[j].weight || 1)
+            r -= safeWeight(pool[j].weight)
             if (r <= 0) {
               winnerIndex = j
               break
@@ -156,15 +164,15 @@ export const useLotteryStore = defineStore('lottery', () => {
         break
       case 'weighted_linear':
       case 'roulette':
-        const totalWeight = pool.reduce((sum, p) => sum + (p.weight || 1), 0)
+        const totalWeight = pool.reduce((sum, p) => sum + safeWeight(p.weight), 0)
         pool.forEach(p => {
-          const prob = ((p.weight || 1) / totalWeight * 100).toFixed(2)
+          const prob = (safeWeight(p.weight) / totalWeight * 100).toFixed(2)
           probabilities.push({ ...p, probability: parseFloat(prob) })
         })
         break
       case 'normalized':
-        const maxWeight = Math.max(...pool.map(p => p.weight || 1))
-        const normalizedWeights = pool.map(p => (p.weight || 1) / maxWeight)
+        const maxWeight = Math.max(...pool.map(p => safeWeight(p.weight)))
+        const normalizedWeights = pool.map(p => safeWeight(p.weight) / maxWeight)
         const totalNorm = normalizedWeights.reduce((a, b) => a + b, 0)
         pool.forEach((p, i) => {
           const prob = (normalizedWeights[i] / totalNorm * 100).toFixed(2)

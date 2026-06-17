@@ -72,4 +72,31 @@ import FireworksBg from './components/FireworksBg.vue'
   position: relative;
   z-index: 10;
 }
+
+@media (max-width: 900px) {
+  .nav-bar {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .nav-logo {
+    font-size: 20px;
+  }
+
+  .nav-links {
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-links a {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+
+  .main-content {
+    padding: 16px 12px;
+  }
+}
 </style>

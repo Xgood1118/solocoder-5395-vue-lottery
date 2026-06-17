@@ -1,8 +1,9 @@
 import { defineStore } from 'pinia'
 import { ref, computed, watch } from 'vue'
+import { safeParse } from '../utils/storage'
 
 export const useNameListStore = defineStore('nameList', () => {
-  const groups = ref(JSON.parse(localStorage.getItem('lottery_groups') || '[]'))
+  const groups = ref(safeParse('lottery_groups', []))
   const currentGroupId = ref(localStorage.getItem('lottery_current_group') || '')
 
   if (groups.value.length === 0) {
@@ -75,7 +76,7 @@ export const useNameListStore = defineStore('nameList', () => {
       id: person.id || Date.now().toString(),
       name: person.name,
       department: person.department || '',
-      weight: person.weight || 1,
+      weight: typeof person.weight === 'number' && person.weight > 0 ? person.weight : 1,
       excluded: person.excluded || false,
       winCount: person.winCount || 0
     }
@@ -117,7 +118,7 @@ export const useNameListStore = defineStore('nameList', () => {
       id: p.id || Date.now().toString() + Math.random().toString(36).substr(2, 9),
       name: p.name,
       department: p.department || '',
-      weight: p.weight ? parseFloat(p.weight) : 1,
+      weight: (() => { const n = parseFloat(p.weight); return Number.isFinite(n) && n > 0 ? n : 1; })(),
       excluded: p.excluded || false,
       winCount: p.winCount || 0
     }))

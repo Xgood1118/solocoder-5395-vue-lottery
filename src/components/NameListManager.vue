@@ -568,4 +568,67 @@ function closeModals() {
   padding: 6px 0;
   color: #DC143C;
 }
+
+@media (max-width: 900px) {
+  .name-list-manager {
+    padding: 16px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .group-selector {
+    flex-wrap: wrap;
+  }
+
+  .group-selector select {
+    flex: 1;
+    min-width: 100px;
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
+
+  .actions .btn-secondary,
+  .actions .btn-primary {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .list-header {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+
+  .table-container {
+    max-height: none;
+    overflow-x: auto;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 8px 6px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .btn-edit,
+  .btn-delete {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  .toggle-btn {
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+}
 </style>
